@@ -83,14 +83,14 @@
         <!-- Right Controls: Owner Dashboard Toggle + Mobile Menu -->
         <div class="flex items-center gap-2.5">
           <button
-            onclick="switchMainView('dashboard')"
-            class="px-3.5 sm:px-4 py-2 rounded-xl bg-white text-slate-900 hover:bg-rose-50 font-bold text-xs sm:text-sm transition flex items-center gap-1.5 shadow-sm"
+        <!-- Right Controls: Public Trial CTA + Mobile Menu (Dashboard Hidden) -->
+        <div class="flex items-center gap-2.5">
+          <a
+            href="#book-trial"
+            class="px-3.5 sm:px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-500 text-white font-bold text-xs sm:text-sm transition flex items-center gap-1.5 shadow-sm"
           >
-            <svg class="w-4 h-4 text-rose-600" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z" />
-            </svg>
-            <span>Owner Dashboard</span>
-          </button>
+            <span>Book Free Trial</span>
+          </a>
 
           <button
             id="mobileMenuBtn"
@@ -460,12 +460,6 @@
               >
                 <span>📲 Send on WhatsApp</span>
               </a>
-              <button
-                onclick="switchMainView('dashboard', 'leads')"
-                class="px-4 py-2.5 rounded-xl bg-white border border-emerald-300 text-emerald-800 hover:bg-emerald-100 font-semibold text-xs sm:text-sm transition"
-              >
-                View in Owner Dashboard →
-              </button>
             </div>
           </div>
         </div>
@@ -529,8 +523,15 @@
         </div>
         <div class="flex items-center gap-4">
           <a href="tel:+919625064735" class="hover:text-white transition">📞 +91 96250 64735</a>
-          <button onclick="switchMainView('dashboard')" class="text-rose-400 hover:text-rose-300 font-semibold">
-            Owner Login →
+          <button
+            onclick="requestOwnerDashboard()"
+            class="text-slate-500 hover:text-slate-300 transition inline-flex items-center gap-1 text-xs"
+            title="Gym Staff / Owner Access"
+          >
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
+            </svg>
+            <span>Staff Login</span>
           </button>
         </div>
       </div>
@@ -581,6 +582,15 @@
             class="px-3.5 sm:px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-semibold text-xs sm:text-sm transition"
           >
             ← Back to Website
+          </button>
+          <button
+            onclick="logoutOwner()"
+            class="px-3.5 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-bold text-xs sm:text-sm transition flex items-center gap-1.5"
+          >
+            <svg class="w-3.5 h-3.5 text-rose-400" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
+            </svg>
+            <span>Lock</span>
           </button>
         </div>
       </div>
@@ -708,8 +718,50 @@
   </div>
 
   <!-- ===================================================================== -->
-  <!-- ADD NEW MEMBER MODAL                                                  -->
+  <!-- OWNER PIN LOGIN MODAL (PROTECTS DASHBOARD FROM REGULAR VISITORS)      -->
   <!-- ===================================================================== -->
+  <div id="ownerLoginModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-900/70 backdrop-blur-xs">
+    <div class="bg-white rounded-2xl border border-slate-200 w-full max-w-sm shadow-2xl overflow-hidden">
+      <div class="px-6 py-4 bg-slate-900 text-white flex items-center justify-between">
+        <div class="flex items-center gap-2">
+          <svg class="w-4 h-4 text-rose-500" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
+          </svg>
+          <h2 class="font-bold text-sm sm:text-base">Gym Owner / Staff Login</h2>
+        </div>
+        <button onclick="closeOwnerLoginModal()" class="text-slate-400 hover:text-white text-lg font-bold">✕</button>
+      </div>
+      <form id="ownerLoginForm" class="p-6 space-y-4">
+        <p class="text-xs text-slate-600 leading-relaxed">
+          Authorized gym staff only. Enter your secret PIN to access members, fee records, and trial leads.
+        </p>
+        <div>
+          <label for="ownerPinInput" class="block text-xs font-bold text-slate-700 mb-1.5">Enter Secret PIN</label>
+          <input
+            type="password"
+            id="ownerPinInput"
+            inputmode="numeric"
+            autocomplete="off"
+            required
+            placeholder="••••"
+            class="w-full px-4 py-3 rounded-xl border border-slate-300 text-center text-lg font-bold tracking-[0.4em] focus:outline-none focus:border-rose-500 focus:ring-2 focus:ring-rose-500/20"
+          />
+          <p id="ownerLoginError" class="hidden mt-2 text-xs font-semibold text-rose-600">
+            Incorrect PIN. Access denied.
+          </p>
+        </div>
+        <div class="flex items-center justify-end gap-2 pt-2">
+          <button type="button" onclick="closeOwnerLoginModal()" class="px-4 py-2.5 rounded-xl border border-slate-200 text-xs font-semibold text-slate-600 hover:bg-slate-50">
+            Cancel
+          </button>
+          <button type="submit" class="px-5 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-500 text-white text-xs font-bold transition">
+            Unlock Dashboard
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
   <div id="addMemberModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-900/60 backdrop-blur-xs">
     <div class="bg-white rounded-2xl border border-slate-200 w-full max-w-md shadow-2xl overflow-hidden">
       <div class="px-6 py-4 bg-slate-900 text-white flex items-center justify-between">
@@ -764,7 +816,8 @@
     const MEMBERS_KEY = 'ironpulse_members_v1';
     const LEADS_KEY = 'ironpulse_leads_v1';
     const GYM_WHATSAPP = '919625064735';
-
+    const OWNER_PIN = '1234'; // <-- Change this to your secret Owner PIN
+    const AUTH_SESSION_KEY = 'ironpulse_owner_auth';
     const DEFAULT_MEMBERS = [
       { id: 'm1', name: 'Rahul Sharma', phone: '98112 45678', plan: 'Quarterly', fee: 2499, status: 'Paid' },
       { id: 'm2', name: 'Priya Verma', phone: '98710 23456', plan: 'Monthly', fee: 999, status: 'Paid' },
@@ -842,8 +895,75 @@
       document.getElementById('mobileMenuDrawer').classList.add('hidden');
     }
 
-    // Main View Switcher: 'website' | 'dashboard'
+
+    // Owner Authentication & Protected View Switcher: 'website' | 'dashboard'
+    function isOwnerAuthenticated() {
+      try {
+        return sessionStorage.getItem(AUTH_SESSION_KEY) === 'true';
+      } catch (e) {
+        return false;
+      }
+    }
+
+    function requestOwnerDashboard() {
+      if (isOwnerAuthenticated()) {
+        switchMainView('dashboard');
+      } else {
+        openOwnerLoginModal();
+      }
+    }
+
+    const ownerLoginModal = document.getElementById('ownerLoginModal');
+    function openOwnerLoginModal() {
+      document.getElementById('ownerLoginError').classList.add('hidden');
+      document.getElementById('ownerPinInput').value = '';
+      ownerLoginModal.classList.remove('hidden');
+      ownerLoginModal.classList.add('flex');
+      document.getElementById('ownerPinInput').focus();
+    }
+
+    function closeOwnerLoginModal() {
+      ownerLoginModal.classList.add('hidden');
+      ownerLoginModal.classList.remove('flex');
+    }
+
+    ownerLoginModal.addEventListener('click', (e) => {
+      if (e.target === ownerLoginModal) closeOwnerLoginModal();
+    });
+
+    document.getElementById('ownerLoginForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const enteredPin = document.getElementById('ownerPinInput').value.trim();
+      if (enteredPin === OWNER_PIN) {
+        try {
+          sessionStorage.setItem(AUTH_SESSION_KEY, 'true');
+        } catch (err) {}
+        closeOwnerLoginModal();
+        switchMainView('dashboard');
+        showToast('Owner Dashboard unlocked!');
+      } else {
+        document.getElementById('ownerLoginError').classList.remove('hidden');
+        document.getElementById('ownerPinInput').value = '';
+        document.getElementById('ownerPinInput').focus();
+      }
+    });
+
+    function logoutOwner() {
+      try {
+        sessionStorage.removeItem(AUTH_SESSION_KEY);
+      } catch (err) {}
+      if (window.location.hash === '#owner') {
+        history.replaceState(null, '', window.location.pathname + window.location.search);
+      }
+      switchMainView('website');
+      showToast('Owner Dashboard locked safely.');
+    }
+
     function switchMainView(view, subTab) {
+      if (view === 'dashboard' && !isOwnerAuthenticated()) {
+        openOwnerLoginModal();
+        return;
+      }
       const web = document.getElementById('customerWebsiteView');
       const dash = document.getElementById('ownerDashboardView');
       if (view === 'dashboard') {
@@ -857,7 +977,6 @@
       }
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
-
     // Select Plan from Pricing Cards
     function selectPlanAndScroll(planValue) {
       document.getElementById('leadPlan').value = planValue;
@@ -1148,9 +1267,15 @@
       }
     }
 
+
     // Initialize
     initData();
     renderDashboard();
+
+    // Support direct owner bookmark URL (e.g., yoursite.com/#owner)
+    if (window.location.hash === '#owner') {
+      requestOwnerDashboard();
+    }
   </script>
 </body>
 </html>
