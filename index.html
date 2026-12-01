@@ -1,0 +1,1156 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>IronPulse Fitness Club — Delhi's Premier Gym & Owner Dashboard</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+          },
+          colors: {
+            charcoal: '#0f172a',
+            crimson: '#e11d48',
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+      overflow-x: hidden;
+    }
+    .hero-pattern {
+      background-color: #0f172a;
+      background-image:
+        radial-gradient(at 80% 20%, rgba(225, 29, 72, 0.22) 0px, transparent 50%),
+        radial-gradient(at 10% 80%, rgba(225, 29, 72, 0.12) 0px, transparent 50%);
+    }
+    /* Custom subtle scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #f1f5f9;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 9999px;
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 antialiased selection:bg-rose-600 selection:text-white">
+
+  <!-- ===================================================================== -->
+  <!-- VIEW 1: CUSTOMER WEBSITE VIEW (DEFAULT)                               -->
+  <!-- ===================================================================== -->
+  <div id="customerWebsiteView">
+
+    <!-- STICKY NAVBAR -->
+    <header class="sticky top-0 z-40 bg-slate-900/95 backdrop-blur-md border-b border-slate-800 text-white">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+        <!-- Brand Logo -->
+        <a href="#" class="flex items-center gap-2.5 group">
+          <div class="w-9 h-9 rounded-xl bg-rose-600 flex items-center justify-center shadow-lg shadow-rose-600/30 group-hover:scale-105 transition">
+            <!-- Dumbbell / Pulse SVG -->
+            <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3 12h3l2-6 4 12 2-6h7" />
+            </svg>
+          </div>
+          <div class="leading-tight">
+            <span class="font-black text-lg tracking-tight block">IronPulse<span class="text-rose-500">.</span></span>
+            <span class="text-[10px] text-slate-400 uppercase tracking-widest block">Fitness Club • Delhi</span>
+          </div>
+        </a>
+
+        <!-- Desktop Navigation Links -->
+        <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-slate-300">
+          <a href="#programs" class="hover:text-white transition">Programs</a>
+          <a href="#plans" class="hover:text-white transition">Plans</a>
+          <a href="#timings" class="hover:text-white transition">Timings</a>
+          <a href="#book-trial" class="hover:text-white transition">Book Trial</a>
+        </nav>
+
+        <!-- Right Controls: Owner Dashboard Toggle + Mobile Menu -->
+        <div class="flex items-center gap-2.5">
+          <button
+            onclick="switchMainView('dashboard')"
+            class="px-3.5 sm:px-4 py-2 rounded-xl bg-white text-slate-900 hover:bg-rose-50 font-bold text-xs sm:text-sm transition flex items-center gap-1.5 shadow-sm"
+          >
+            <svg class="w-4 h-4 text-rose-600" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z" />
+            </svg>
+            <span>Owner Dashboard</span>
+          </button>
+
+          <button
+            id="mobileMenuBtn"
+            aria-label="Toggle Menu"
+            class="md:hidden p-2 rounded-xl bg-slate-800 text-slate-200 hover:bg-slate-700 transition"
+          >
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile Dropdown Menu -->
+      <div id="mobileMenuDrawer" class="hidden md:hidden bg-slate-900 border-t border-slate-800 px-4 py-3 space-y-2 text-sm">
+        <a href="#programs" onclick="closeMobileMenu()" class="block py-2 text-slate-300 hover:text-white">Programs</a>
+        <a href="#plans" onclick="closeMobileMenu()" class="block py-2 text-slate-300 hover:text-white">Membership Plans</a>
+        <a href="#timings" onclick="closeMobileMenu()" class="block py-2 text-slate-300 hover:text-white">Timings &amp; Location</a>
+        <a href="#book-trial" onclick="closeMobileMenu()" class="block py-2 text-rose-400 font-semibold">Book Free 3-Day Trial</a>
+      </div>
+    </header>
+
+    <!-- HERO SECTION -->
+    <section class="hero-pattern text-white pt-14 pb-20 sm:pt-20 sm:pb-24 px-4 sm:px-6 lg:px-8">
+      <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+        <!-- Left Hero Copy -->
+        <div class="lg:col-span-7 space-y-6">
+          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-rose-600/20 border border-rose-500/30 text-rose-300 text-xs font-semibold">
+            <span class="w-2 h-2 rounded-full bg-rose-500 animate-pulse"></span>
+            <span>Open Daily: 5:30 AM – 10:30 PM • Rohini, New Delhi</span>
+          </div>
+
+          <h1 class="text-4xl sm:text-5xl lg:text-6xl font-black tracking-tight leading-[1.1]">
+            Build Strength.<br />
+            <span class="text-rose-500">Transform Daily.</span>
+          </h1>
+
+          <p class="text-slate-300 text-base sm:text-lg max-w-xl leading-relaxed">
+            Delhi's cleanest, high-energy fitness floor with imported biomechanics machines, certified transformation coaches, and supportive local community.
+          </p>
+
+          <!-- Local Trust Badges -->
+          <div class="flex flex-wrap gap-2.5 pt-1">
+            <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-800/90 border border-slate-700 text-xs font-semibold text-slate-200">
+              <span class="text-rose-500">✓</span> Fully AC Floor
+            </span>
+            <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-800/90 border border-slate-700 text-xs font-semibold text-slate-200">
+              <span class="text-rose-500">✓</span> Certified Trainers
+            </span>
+            <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-800/90 border border-slate-700 text-xs font-semibold text-slate-200">
+              <span class="text-rose-500">✓</span> Separate Ladies Timings
+            </span>
+          </div>
+
+          <!-- Two Clear CTA Buttons -->
+          <div class="flex flex-col sm:flex-row gap-3.5 pt-2">
+            <a
+              href="#book-trial"
+              class="px-7 py-4 rounded-xl bg-rose-600 hover:bg-rose-500 text-white font-bold text-sm sm:text-base transition shadow-lg shadow-rose-600/30 flex items-center justify-center gap-2"
+            >
+              <span>Book Free 3-Day Trial</span>
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+              </svg>
+            </a>
+            <a
+              href="https://wa.me/919625064735?text=Hi%20IronPulse%20Fitness%20Club!%20I%20want%20to%20know%20about%20gym%20membership%20and%20free%20trial."
+              target="_blank"
+              rel="noopener noreferrer"
+              class="px-7 py-4 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-sm sm:text-base transition flex items-center justify-center gap-2"
+            >
+              <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/>
+              </svg>
+              <span>WhatsApp Us</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Right Visual Highlight Card -->
+        <div class="lg:col-span-5">
+          <div class="bg-slate-800/70 border border-slate-700/80 rounded-3xl p-6 sm:p-8 space-y-5 shadow-2xl">
+            <div class="flex items-center justify-between border-b border-slate-700 pb-4">
+              <div>
+                <p class="text-xs font-semibold uppercase tracking-wider text-rose-400">New Member Offer</p>
+                <h2 class="text-xl font-extrabold text-white mt-0.5">Free 3-Day Floor Access</h2>
+              </div>
+              <span class="px-3 py-1 rounded-full bg-emerald-500/20 text-emerald-300 text-xs font-bold">₹0 Trial</span>
+            </div>
+
+            <ul class="space-y-3 text-sm text-slate-200">
+              <li class="flex items-center gap-3">
+                <span class="w-6 h-6 rounded-lg bg-rose-600/20 text-rose-400 flex items-center justify-center font-bold text-xs">1</span>
+                <span>Full access to Strength, Cardio &amp; CrossFit Zone</span>
+              </li>
+              <li class="flex items-center gap-3">
+                <span class="w-6 h-6 rounded-lg bg-rose-600/20 text-rose-400 flex items-center justify-center font-bold text-xs">2</span>
+                <span>Free BMI &amp; Body Fat Assessment with Trainer</span>
+              </li>
+              <li class="flex items-center gap-3">
+                <span class="w-6 h-6 rounded-lg bg-rose-600/20 text-rose-400 flex items-center justify-center font-bold text-xs">3</span>
+                <span>Starter Diet &amp; Workout Chart Included</span>
+              </li>
+            </ul>
+
+            <div class="pt-2 flex items-center justify-between bg-slate-900/90 rounded-2xl p-4 border border-slate-700/70">
+              <div>
+                <p class="text-xs text-slate-400">Plans Starting At</p>
+                <p class="text-2xl font-black text-white">₹999<span class="text-xs font-medium text-slate-400">/month</span></p>
+              </div>
+              <a href="#plans" class="px-4 py-2.5 rounded-xl bg-white text-slate-900 hover:bg-slate-100 font-bold text-xs transition">
+                View Plans →
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- QUICK STATS BAR -->
+    <section class="bg-white border-b border-slate-200">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 grid grid-cols-2 md:grid-cols-4 gap-6 text-center">
+        <div>
+          <p class="text-3xl font-black text-slate-900">500+</p>
+          <p class="text-xs sm:text-sm font-medium text-slate-500 mt-1">Active Members</p>
+        </div>
+        <div>
+          <p class="text-3xl font-black text-slate-900">40+</p>
+          <p class="text-xs sm:text-sm font-medium text-slate-500 mt-1">Modern Machines</p>
+        </div>
+        <div>
+          <p class="text-3xl font-black text-rose-600">4.9★</p>
+          <p class="text-xs sm:text-sm font-medium text-slate-500 mt-1">Google Rating</p>
+        </div>
+        <div>
+          <p class="text-3xl font-black text-slate-900">6 Days</p>
+          <p class="text-xs sm:text-sm font-medium text-slate-500 mt-1">Mon – Sat Open</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- TRAINING PROGRAMS SECTION -->
+    <section id="programs" class="py-16 sm:py-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+      <div class="text-center max-w-2xl mx-auto mb-12">
+        <span class="text-xs font-bold uppercase tracking-wider text-rose-600">Our Training Programs</span>
+        <h2 class="mt-2 text-3xl sm:text-4xl font-black text-slate-900">Everything You Need To Hit Your Goal</h2>
+        <p class="mt-3 text-sm sm:text-base text-slate-600">
+          Whether you are a complete beginner or an experienced lifter, our trainers guide your form every step.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <!-- Program 1 -->
+        <div class="bg-white rounded-2xl border border-slate-200 p-6 hover:border-rose-300 hover:shadow-md transition">
+          <div class="w-12 h-12 rounded-xl bg-rose-50 text-rose-600 flex items-center justify-center text-2xl mb-4">🏋️</div>
+          <h3 class="font-bold text-lg text-slate-900">Weight Training</h3>
+          <p class="mt-2 text-sm text-slate-600 leading-relaxed">
+            Heavy-duty squat racks, dumbbells up to 50kg, and biomechanics machines for lean muscle &amp; strength gain.
+          </p>
+        </div>
+
+        <!-- Program 2 -->
+        <div class="bg-white rounded-2xl border border-slate-200 p-6 hover:border-rose-300 hover:shadow-md transition">
+          <div class="w-12 h-12 rounded-xl bg-rose-50 text-rose-600 flex items-center justify-center text-2xl mb-4">🔥</div>
+          <h3 class="font-bold text-lg text-slate-900">Fat Loss &amp; Cardio</h3>
+          <p class="mt-2 text-sm text-slate-600 leading-relaxed">
+            Commercial treadmills, spin bikes, elliptical trainers &amp; HIIT circuits built for sustainable fat loss.
+          </p>
+        </div>
+
+        <!-- Program 3 -->
+        <div class="bg-white rounded-2xl border border-slate-200 p-6 hover:border-rose-300 hover:shadow-md transition">
+          <div class="w-12 h-12 rounded-xl bg-rose-50 text-rose-600 flex items-center justify-center text-2xl mb-4">🎯</div>
+          <h3 class="font-bold text-lg text-slate-900">Personal Training</h3>
+          <p class="mt-2 text-sm text-slate-600 leading-relaxed">
+            1-on-1 certified transformation coach with custom Indian diet plan, weekly progress tracking &amp; posture correction.
+          </p>
+        </div>
+
+        <!-- Program 4 -->
+        <div class="bg-white rounded-2xl border border-slate-200 p-6 hover:border-rose-300 hover:shadow-md transition">
+          <div class="w-12 h-12 rounded-xl bg-rose-50 text-rose-600 flex items-center justify-center text-2xl mb-4">⚡</div>
+          <h3 class="font-bold text-lg text-slate-900">Strength &amp; CrossFit</h3>
+          <p class="mt-2 text-sm text-slate-600 leading-relaxed">
+            Dedicated functional turf with battle ropes, kettlebells, sled push &amp; plyo boxes for athletic conditioning.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- MEMBERSHIP PLANS SECTION -->
+    <section id="plans" class="py-16 sm:py-20 px-4 sm:px-6 lg:px-8 bg-slate-900 text-white">
+      <div class="max-w-6xl mx-auto">
+        <div class="text-center max-w-2xl mx-auto mb-12">
+          <span class="text-xs font-bold uppercase tracking-wider text-rose-400">Transparent Membership Plans</span>
+          <h2 class="mt-2 text-3xl sm:text-4xl font-black">No Hidden Fees. Pure Results.</h2>
+          <p class="mt-3 text-sm sm:text-base text-slate-400">
+            Select a plan below to book your free 3-day trial or lock your membership rate today.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 items-stretch">
+          <!-- Monthly Plan -->
+          <div class="bg-slate-800/80 border border-slate-700 rounded-2xl p-7 flex flex-col justify-between">
+            <div>
+              <h3 class="text-lg font-bold text-slate-200">Monthly Plan</h3>
+              <div class="mt-4 flex items-baseline gap-1">
+                <span class="text-4xl font-black text-white">₹999</span>
+                <span class="text-sm text-slate-400">/ month</span>
+              </div>
+              <p class="mt-2 text-xs text-slate-400">Flexible pay-as-you-go membership.</p>
+              <ul class="mt-6 space-y-3 text-sm text-slate-300 border-t border-slate-700 pt-5">
+                <li class="flex items-center gap-2"><span class="text-rose-500 font-bold">✓</span> Full Gym &amp; Cardio Access</li>
+                <li class="flex items-center gap-2"><span class="text-rose-500 font-bold">✓</span> General Floor Trainer Support</li>
+                <li class="flex items-center gap-2"><span class="text-rose-500 font-bold">✓</span> Locker &amp; RO Water Facility</li>
+              </ul>
+            </div>
+            <button
+              onclick="selectPlanAndScroll('Monthly (₹999)')"
+              class="mt-8 w-full py-3.5 rounded-xl bg-slate-700 hover:bg-slate-600 text-white font-bold text-sm transition"
+            >
+              Select Plan
+            </button>
+          </div>
+
+          <!-- Quarterly Plan (Most Popular) -->
+          <div class="bg-white text-slate-900 border-2 border-rose-600 rounded-2xl p-7 relative flex flex-col justify-between shadow-2xl shadow-rose-600/20">
+            <div class="absolute -top-3.5 left-1/2 -translate-x-1/2 px-4 py-1 rounded-full bg-rose-600 text-white text-xs font-extrabold uppercase tracking-wider">
+              Most Popular
+            </div>
+            <div>
+              <h3 class="text-lg font-bold text-rose-600">Quarterly Plan</h3>
+              <div class="mt-4 flex items-baseline gap-1">
+                <span class="text-4xl font-black text-slate-900">₹2,499</span>
+                <span class="text-sm text-slate-500">/ 3 months</span>
+              </div>
+              <p class="mt-2 text-xs font-semibold text-emerald-600">Save ₹498 (Only ₹833/month)</p>
+              <ul class="mt-6 space-y-3 text-sm text-slate-700 border-t border-slate-200 pt-5">
+                <li class="flex items-center gap-2"><span class="text-rose-600 font-bold">✓</span> Full Gym, Cardio &amp; CrossFit Zone</li>
+                <li class="flex items-center gap-2"><span class="text-rose-600 font-bold">✓</span> Free Diet &amp; Workout Chart</li>
+                <li class="flex items-center gap-2"><span class="text-rose-600 font-bold">✓</span> Monthly Body Fat &amp; Weight Check</li>
+                <li class="flex items-center gap-2"><span class="text-rose-600 font-bold">✓</span> Priority Trainer Guidance</li>
+              </ul>
+            </div>
+            <button
+              onclick="selectPlanAndScroll('Quarterly (₹2,499)')"
+              class="mt-8 w-full py-3.5 rounded-xl bg-rose-600 hover:bg-rose-500 text-white font-bold text-sm transition shadow-lg shadow-rose-600/25"
+            >
+              Select Plan →
+            </button>
+          </div>
+
+          <!-- Yearly Plan -->
+          <div class="bg-slate-800/80 border border-slate-700 rounded-2xl p-7 flex flex-col justify-between">
+            <div>
+              <h3 class="text-lg font-bold text-slate-200">Yearly Transformation</h3>
+              <div class="mt-4 flex items-baseline gap-1">
+                <span class="text-4xl font-black text-white">₹7,999</span>
+                <span class="text-sm text-slate-400">/ 12 months</span>
+              </div>
+              <p class="mt-2 text-xs font-semibold text-emerald-400">Best Value — Only ₹666/month</p>
+              <ul class="mt-6 space-y-3 text-sm text-slate-300 border-t border-slate-700 pt-5">
+                <li class="flex items-center gap-2"><span class="text-rose-500 font-bold">✓</span> All-Access 12 Months Pass</li>
+                <li class="flex items-center gap-2"><span class="text-rose-500 font-bold">✓</span> 2 Free Personal Training Sessions</li>
+                <li class="flex items-center gap-2"><span class="text-rose-500 font-bold">✓</span> Free 30-Day Membership Freeze</li>
+                <li class="flex items-center gap-2"><span class="text-rose-500 font-bold">✓</span> IronPulse Gym T-Shirt &amp; Shaker</li>
+              </ul>
+            </div>
+            <button
+              onclick="selectPlanAndScroll('Yearly (₹7,999)')"
+              class="mt-8 w-full py-3.5 rounded-xl bg-slate-700 hover:bg-slate-600 text-white font-bold text-sm transition"
+            >
+              Select Plan
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- BOOK FREE TRIAL FORM + TIMINGS & LOCATION -->
+    <section id="book-trial" class="py-16 sm:py-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+
+        <!-- Interactive Booking Form -->
+        <div class="lg:col-span-7 bg-white rounded-3xl border border-slate-200 p-6 sm:p-8 shadow-sm">
+          <span class="text-xs font-bold uppercase tracking-wider text-rose-600">Instant Registration</span>
+          <h2 class="mt-1 text-2xl sm:text-3xl font-black text-slate-900">Book Free 3-Day Trial / Join Now</h2>
+          <p class="mt-2 text-sm text-slate-600">
+            Fill in your details below. Your request is instantly sent to our gym manager dashboard &amp; WhatsApp.
+          </p>
+
+          <form id="trialBookingForm" class="mt-6 space-y-4">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label for="leadName" class="block text-xs font-semibold text-slate-700 mb-1.5">Full Name *</label>
+                <input
+                  type="text"
+                  id="leadName"
+                  required
+                  placeholder="e.g., Karan Malhotra"
+                  class="w-full px-4 py-3 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-rose-500 focus:ring-2 focus:ring-rose-500/15"
+                />
+              </div>
+              <div>
+                <label for="leadPhone" class="block text-xs font-semibold text-slate-700 mb-1.5">WhatsApp / Phone Number *</label>
+                <input
+                  type="tel"
+                  id="leadPhone"
+                  required
+                  placeholder="10-digit mobile number"
+                  class="w-full px-4 py-3 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-rose-500 focus:ring-2 focus:ring-rose-500/15"
+                />
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label for="leadGoal" class="block text-xs font-semibold text-slate-700 mb-1.5">Fitness Goal</label>
+                <select
+                  id="leadGoal"
+                  class="w-full px-4 py-3 rounded-xl border border-slate-300 text-sm bg-white focus:outline-none focus:border-rose-500"
+                >
+                  <option value="Fat Loss &amp; Cardio">Fat Loss &amp; Cardio</option>
+                  <option value="Muscle &amp; Weight Gain">Muscle &amp; Weight Gain</option>
+                  <option value="General Fitness &amp; Stamina">General Fitness &amp; Stamina</option>
+                  <option value="Personal Training">Personal Training</option>
+                </select>
+              </div>
+              <div>
+                <label for="leadPlan" class="block text-xs font-semibold text-slate-700 mb-1.5">Plan Interest</label>
+                <select
+                  id="leadPlan"
+                  class="w-full px-4 py-3 rounded-xl border border-slate-300 text-sm bg-white focus:outline-none focus:border-rose-500"
+                >
+                  <option value="Free 3-Day Trial">Free 3-Day Trial</option>
+                  <option value="Monthly (₹999)">Monthly (₹999)</option>
+                  <option value="Quarterly (₹2,499)">Quarterly (₹2,499)</option>
+                  <option value="Yearly (₹7,999)">Yearly (₹7,999)</option>
+                </select>
+              </div>
+            </div>
+
+            <button
+              type="submit"
+              class="w-full py-4 rounded-xl bg-rose-600 hover:bg-rose-500 text-white font-bold text-sm sm:text-base transition shadow-lg shadow-rose-600/20"
+            >
+              Confirm Free Trial Slot
+            </button>
+          </form>
+
+          <!-- Instant Confirmation Box with 1-Click WhatsApp Button -->
+          <div id="trialConfirmationBox" class="hidden mt-6 p-5 rounded-2xl bg-emerald-50 border border-emerald-200 space-y-3">
+            <div class="flex items-start gap-3">
+              <div class="w-8 h-8 rounded-full bg-emerald-600 text-white flex items-center justify-center font-bold shrink-0">✓</div>
+              <div>
+                <h3 class="font-bold text-emerald-900 text-sm sm:text-base">Trial Pass Reserved Successfully!</h3>
+                <p id="trialConfirmText" class="text-xs sm:text-sm text-emerald-800 mt-0.5"></p>
+              </div>
+            </div>
+            <div class="flex flex-wrap gap-2.5 pt-1">
+              <a
+                id="trialWhatsAppBtn"
+                href="#"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs sm:text-sm transition inline-flex items-center gap-2"
+              >
+                <span>📲 Send on WhatsApp</span>
+              </a>
+              <button
+                onclick="switchMainView('dashboard', 'leads')"
+                class="px-4 py-2.5 rounded-xl bg-white border border-emerald-300 text-emerald-800 hover:bg-emerald-100 font-semibold text-xs sm:text-sm transition"
+              >
+                View in Owner Dashboard →
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Timings & Delhi Location Card -->
+        <div id="timings" class="lg:col-span-5 space-y-6">
+          <div class="bg-white rounded-3xl border border-slate-200 p-6 shadow-sm space-y-4">
+            <h3 class="font-bold text-lg text-slate-900 flex items-center gap-2">
+              <span class="text-rose-600">🕒</span> Gym Timings
+            </h3>
+            <div class="space-y-2.5 text-sm">
+              <div class="flex justify-between py-2 border-b border-slate-100">
+                <span class="text-slate-600 font-medium">Morning Session</span>
+                <span class="font-bold text-slate-900">5:30 AM – 11:30 AM</span>
+              </div>
+              <div class="flex justify-between py-2 border-b border-slate-100">
+                <span class="text-rose-600 font-semibold">Ladies Special Batch</span>
+                <span class="font-bold text-rose-600">11:30 AM – 2:30 PM</span>
+              </div>
+              <div class="flex justify-between py-2 border-b border-slate-100">
+                <span class="text-slate-600 font-medium">Evening Session</span>
+                <span class="font-bold text-slate-900">4:00 PM – 10:30 PM</span>
+              </div>
+              <div class="flex justify-between pt-1">
+                <span class="text-slate-500">Sunday</span>
+                <span class="font-semibold text-slate-500">Closed (Maintenance)</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Delhi Location & Map Preview -->
+          <div class="bg-white rounded-3xl border border-slate-200 p-6 shadow-sm space-y-4">
+            <h3 class="font-bold text-lg text-slate-900 flex items-center gap-2">
+              <span class="text-rose-600">📍</span> Visit IronPulse Delhi
+            </h3>
+            <p class="text-sm text-slate-600 leading-relaxed">
+              2nd Floor, Plaza Complex, Near Sector 18 Metro Gate 2, Rohini, New Delhi — 110089
+            </p>
+            <a
+              href="https://maps.google.com/?q=Rohini+Sector+18+New+Delhi"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="block relative h-36 rounded-2xl bg-slate-100 border border-slate-200 hover:border-rose-400 transition overflow-hidden flex flex-col items-center justify-center text-center p-4 group"
+            >
+              <div class="absolute inset-0 opacity-30 bg-[radial-gradient(#e11d48_1.2px,transparent_1.2px)] [background-size:16px_16px]"></div>
+              <span class="relative z-10 text-2xl group-hover:scale-110 transition">📍</span>
+              <span class="relative z-10 text-xs font-bold text-slate-900 mt-1">Sector 18, Rohini, New Delhi</span>
+              <span class="relative z-10 text-[11px] font-semibold text-rose-600 underline mt-0.5">Open in Google Maps →</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="bg-slate-900 text-slate-400 border-t border-slate-800 py-10 px-4 sm:px-6 lg:px-8">
+      <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-xs sm:text-sm">
+        <div>
+          <span class="font-black text-white text-lg">IronPulse<span class="text-rose-500">.</span></span>
+          <span class="ml-2">Fitness Club • Rohini, New Delhi</span>
+        </div>
+        <div class="flex items-center gap-4">
+          <a href="tel:+919625064735" class="hover:text-white transition">📞 +91 96250 64735</a>
+          <button onclick="switchMainView('dashboard')" class="text-rose-400 hover:text-rose-300 font-semibold">
+            Owner Login →
+          </button>
+        </div>
+      </div>
+      <p class="text-center text-xs text-slate-400 pb-4">Designed by Creativora AI</p>
+    </footer>
+
+    <!-- FLOATING WHATSAPP CHAT BUTTON -->
+    <a
+      href="https://wa.me/919625064735?text=Hi%20IronPulse%20Fitness%20Club!%20I%20would%20like%20to%20book%20a%20free%20trial."
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label="Chat on WhatsApp"
+      class="fixed bottom-5 right-5 z-40 w-14 h-14 rounded-full bg-emerald-500 hover:bg-emerald-600 text-white shadow-xl flex items-center justify-center transition hover:scale-105"
+    >
+      <svg class="w-7 h-7" fill="currentColor" viewBox="0 0 24 24">
+        <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/>
+      </svg>
+    </a>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- VIEW 2: PROFESSIONAL OWNER DASHBOARD VIEW (LIGHT MODE SAAS)           -->
+  <!-- ===================================================================== -->
+  <div id="ownerDashboardView" class="hidden min-h-screen bg-[#f8fafc] flex flex-col">
+
+    <!-- DASHBOARD HEADER -->
+    <header class="sticky top-0 z-30 bg-white border-b border-slate-200 shadow-2xs">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3">
+        <div class="flex items-center gap-3">
+          <div class="w-9 h-9 rounded-xl bg-rose-600 text-white flex items-center justify-center font-black shadow-sm">
+            IP
+          </div>
+          <div>
+            <h1 class="font-extrabold text-sm sm:text-lg text-slate-900 leading-tight">IronPulse — Gym Manager Dashboard</h1>
+            <p class="text-[11px] text-slate-500 hidden sm:block">Members, Fees &amp; Website Trial Leads</p>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-2 sm:gap-3">
+          <button
+            onclick="openAddMemberModal()"
+            class="px-3.5 sm:px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-500 text-white font-bold text-xs sm:text-sm transition shadow-sm flex items-center gap-1.5"
+          >
+            <span>+ Add New Member</span>
+          </button>
+          <button
+            onclick="switchMainView('website')"
+            class="px-3.5 sm:px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-semibold text-xs sm:text-sm transition"
+          >
+            ← Back to Website
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- DASHBOARD MAIN CONTENT -->
+    <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 space-y-6">
+
+      <!-- 4 EASY-TO-READ KPI CARDS -->
+      <section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-2xs">
+          <p class="text-xs font-semibold uppercase tracking-wider text-slate-500">Active Members</p>
+          <p id="kpiActiveMembers" class="mt-2 text-3xl font-black text-slate-900">0</p>
+          <p class="mt-1 text-xs text-slate-500">Registered gym members</p>
+        </div>
+
+        <div class="bg-white rounded-2xl border border-emerald-200 p-5 shadow-2xs">
+          <p class="text-xs font-semibold uppercase tracking-wider text-emerald-700">Total Collection</p>
+          <p id="kpiTotalCollection" class="mt-2 text-3xl font-black text-emerald-600">₹0</p>
+          <p class="mt-1 text-xs text-slate-500">From Paid memberships</p>
+        </div>
+
+        <div class="bg-white rounded-2xl border border-amber-200 p-5 shadow-2xs">
+          <p class="text-xs font-semibold uppercase tracking-wider text-amber-700">Pending Renewals</p>
+          <p id="kpiPendingRenewals" class="mt-2 text-3xl font-black text-amber-600">0</p>
+          <p class="mt-1 text-xs text-slate-500">Expiring soon or unpaid</p>
+        </div>
+
+        <div class="bg-white rounded-2xl border border-rose-200 p-5 shadow-2xs">
+          <p class="text-xs font-semibold uppercase tracking-wider text-rose-700">Website Trial Leads</p>
+          <p id="kpiTrialLeads" class="mt-2 text-3xl font-black text-rose-600">0</p>
+          <p class="mt-1 text-xs text-slate-500">Ready for WhatsApp follow-up</p>
+        </div>
+      </section>
+
+      <!-- TWO CLEAR TABS + SEARCH & FILTER BAR -->
+      <section class="bg-white rounded-2xl border border-slate-200 p-4 shadow-2xs space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-100 pb-4">
+          <!-- Tabs -->
+          <div class="flex items-center gap-2">
+            <button
+              id="dashTab-members"
+              onclick="switchDashboardTab('members')"
+              class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition bg-slate-900 text-white"
+            >
+              Members &amp; Fees
+            </button>
+            <button
+              id="dashTab-leads"
+              onclick="switchDashboardTab('leads')"
+              class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition bg-slate-100 text-slate-600 hover:bg-slate-200 flex items-center gap-2"
+            >
+              <span>Website Trial Leads</span>
+              <span id="leadsTabBadge" class="px-2 py-0.5 rounded-full text-[11px] bg-rose-600 text-white font-extrabold">2</span>
+            </button>
+          </div>
+
+          <!-- Search Input -->
+          <div class="relative w-full sm:w-72">
+            <input
+              type="text"
+              id="dashSearchInput"
+              placeholder="Search name or phone..."
+              class="w-full pl-9 pr-4 py-2 rounded-xl bg-slate-50 border border-slate-200 text-sm focus:outline-none focus:bg-white focus:border-rose-500"
+            />
+            <svg class="w-4 h-4 text-slate-400 absolute left-3 top-2.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+            </svg>
+          </div>
+        </div>
+
+        <!-- Status Filter Pills (Shown for Members Tab) -->
+        <div id="memberFilterRow" class="flex flex-wrap items-center gap-2">
+          <span class="text-xs font-semibold text-slate-500 mr-1">Filter:</span>
+          <button onclick="setMemberFilter('All')" data-filter="All" class="member-filter-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-rose-600 text-white transition">All</button>
+          <button onclick="setMemberFilter('Paid')" data-filter="Paid" class="member-filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-600 hover:bg-slate-200 transition">Paid</button>
+          <button onclick="setMemberFilter('Expiring Soon')" data-filter="Expiring Soon" class="member-filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-600 hover:bg-slate-200 transition">Expiring Soon</button>
+          <button onclick="setMemberFilter('Pending')" data-filter="Pending" class="member-filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-600 hover:bg-slate-200 transition">Pending</button>
+        </div>
+      </section>
+
+      <!-- TAB 1: MEMBERS & FEES TABLE -->
+      <section id="membersTableSection" class="bg-white rounded-2xl border border-slate-200 shadow-2xs overflow-hidden">
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="bg-slate-50 border-b border-slate-200 text-[11px] font-bold uppercase tracking-wider text-slate-500">
+                <th class="py-3.5 px-5">Member Name &amp; Phone</th>
+                <th class="py-3.5 px-4">Plan</th>
+                <th class="py-3.5 px-4">Fee (₹)</th>
+                <th class="py-3.5 px-4">Status</th>
+                <th class="py-3.5 px-5 text-right">Quick Actions</th>
+              </tr>
+            </thead>
+            <tbody id="membersTableBody" class="divide-y divide-slate-100 text-sm"></tbody>
+          </table>
+        </div>
+        <div id="membersEmptyState" class="hidden py-12 text-center text-sm text-slate-500">
+          No members match your current filter.
+        </div>
+      </section>
+
+      <!-- TAB 2: WEBSITE TRIAL LEADS TABLE -->
+      <section id="leadsTableSection" class="hidden bg-white rounded-2xl border border-slate-200 shadow-2xs overflow-hidden">
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="bg-slate-50 border-b border-slate-200 text-[11px] font-bold uppercase tracking-wider text-slate-500">
+                <th class="py-3.5 px-5">Lead Name &amp; Phone</th>
+                <th class="py-3.5 px-4">Goal</th>
+                <th class="py-3.5 px-4">Plan Interest</th>
+                <th class="py-3.5 px-4">Submitted</th>
+                <th class="py-3.5 px-5 text-right">Quick Actions</th>
+              </tr>
+            </thead>
+            <tbody id="leadsTableBody" class="divide-y divide-slate-100 text-sm"></tbody>
+          </table>
+        </div>
+        <div id="leadsEmptyState" class="hidden py-12 text-center text-sm text-slate-500">
+          No website trial leads yet. Submit the form on the website to test!
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- ADD NEW MEMBER MODAL                                                  -->
+  <!-- ===================================================================== -->
+  <div id="addMemberModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-900/60 backdrop-blur-xs">
+    <div class="bg-white rounded-2xl border border-slate-200 w-full max-w-md shadow-2xl overflow-hidden">
+      <div class="px-6 py-4 bg-slate-900 text-white flex items-center justify-between">
+        <h2 class="font-bold text-base">Add New Gym Member</h2>
+        <button onclick="closeAddMemberModal()" class="text-slate-400 hover:text-white text-lg font-bold">✕</button>
+      </div>
+      <form id="addMemberForm" class="p-6 space-y-4">
+        <div>
+          <label for="mName" class="block text-xs font-semibold text-slate-700 mb-1">Member Full Name *</label>
+          <input type="text" id="mName" required placeholder="e.g., Arjun Mehta" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-rose-500" />
+        </div>
+        <div>
+          <label for="mPhone" class="block text-xs font-semibold text-slate-700 mb-1">WhatsApp Number *</label>
+          <input type="tel" id="mPhone" required placeholder="e.g., 98112 33445" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-rose-500" />
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label for="mPlan" class="block text-xs font-semibold text-slate-700 mb-1">Membership Plan</label>
+            <select id="mPlan" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 text-sm bg-white focus:outline-none focus:border-rose-500">
+              <option value="Monthly|999">Monthly (₹999)</option>
+              <option value="Quarterly|2499" selected>Quarterly (₹2,499)</option>
+              <option value="Yearly|7999">Yearly (₹7,999)</option>
+            </select>
+          </div>
+          <div>
+            <label for="mStatus" class="block text-xs font-semibold text-slate-700 mb-1">Payment Status</label>
+            <select id="mStatus" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 text-sm bg-white focus:outline-none focus:border-rose-500">
+              <option value="Paid">Paid</option>
+              <option value="Expiring Soon">Expiring Soon</option>
+              <option value="Pending">Pending</option>
+            </select>
+          </div>
+        </div>
+        <div class="pt-3 border-t border-slate-100 flex justify-end gap-2">
+          <button type="button" onclick="closeAddMemberModal()" class="px-4 py-2 rounded-xl border border-slate-200 text-xs font-semibold text-slate-600 hover:bg-slate-50">Cancel</button>
+          <button type="submit" class="px-5 py-2 rounded-xl bg-rose-600 hover:bg-rose-500 text-white text-xs font-bold">Save Member</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- TOAST NOTIFICATION -->
+  <div id="toastBox" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 hidden bg-slate-900 text-white px-5 py-3 rounded-xl shadow-xl text-xs sm:text-sm font-medium flex items-center gap-2.5">
+    <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+    <span id="toastText">Done!</span>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- JAVASCRIPT: STATE, LOCALSTORAGE, VIEWS & WHATSAPP ACTIONS             -->
+  <!-- ===================================================================== -->
+  <script>
+    const MEMBERS_KEY = 'ironpulse_members_v1';
+    const LEADS_KEY = 'ironpulse_leads_v1';
+    const GYM_WHATSAPP = '919625064735';
+
+    const DEFAULT_MEMBERS = [
+      { id: 'm1', name: 'Rahul Sharma', phone: '98112 45678', plan: 'Quarterly', fee: 2499, status: 'Paid' },
+      { id: 'm2', name: 'Priya Verma', phone: '98710 23456', plan: 'Monthly', fee: 999, status: 'Paid' },
+      { id: 'm3', name: 'Aman Gupta', phone: '99102 67890', plan: 'Yearly', fee: 7999, status: 'Paid' },
+      { id: 'm4', name: 'Rohit Negi', phone: '98188 11223', plan: 'Monthly', fee: 999, status: 'Expiring Soon' },
+      { id: 'm5', name: 'Neha Singh', phone: '97114 99887', plan: 'Quarterly', fee: 2499, status: 'Pending' },
+      { id: 'm6', name: 'Vikash Kumar', phone: '98991 55443', plan: 'Monthly', fee: 999, status: 'Pending' }
+    ];
+
+    const DEFAULT_LEADS = [
+      { id: 'l1', name: 'Saurabh Joshi', phone: '98105 77665', goal: 'Fat Loss & Cardio', plan: 'Quarterly (₹2,499)', date: 'Today, 10:15 AM' },
+      { id: 'l2', name: 'Anjali Mehra', phone: '99581 22334', goal: 'General Fitness & Stamina', plan: 'Free 3-Day Trial', date: 'Yesterday' }
+    ];
+
+    let members = [];
+    let trialLeads = [];
+    let activeDashTab = 'members';
+    let memberStatusFilter = 'All';
+    let dashSearchQuery = '';
+    let toastTimer = null;
+
+    // Load & Save
+    function initData() {
+      try {
+        const mSaved = localStorage.getItem(MEMBERS_KEY);
+        const lSaved = localStorage.getItem(LEADS_KEY);
+        members = mSaved ? JSON.parse(mSaved) : [...DEFAULT_MEMBERS];
+        trialLeads = lSaved ? JSON.parse(lSaved) : [...DEFAULT_LEADS];
+      } catch (e) {
+        members = [...DEFAULT_MEMBERS];
+        trialLeads = [...DEFAULT_LEADS];
+      }
+      saveData();
+    }
+
+    function saveData() {
+      try {
+        localStorage.setItem(MEMBERS_KEY, JSON.stringify(members));
+        localStorage.setItem(LEADS_KEY, JSON.stringify(trialLeads));
+      } catch (e) {
+        console.error('Storage error:', e);
+      }
+    }
+
+    function formatINR(num) {
+      return '₹' + Number(num || 0).toLocaleString('en-IN');
+    }
+
+    function cleanPhoneForWA(phone) {
+      const digits = String(phone).replace(/\D/g, '');
+      return digits.length === 10 ? '91' + digits : digits;
+    }
+
+    function escapeHTML(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function showToast(msg) {
+      const box = document.getElementById('toastBox');
+      document.getElementById('toastText').textContent = msg;
+      box.classList.remove('hidden');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => box.classList.add('hidden'), 3000);
+    }
+
+    // Mobile menu
+    document.getElementById('mobileMenuBtn').addEventListener('click', () => {
+      document.getElementById('mobileMenuDrawer').classList.toggle('hidden');
+    });
+    function closeMobileMenu() {
+      document.getElementById('mobileMenuDrawer').classList.add('hidden');
+    }
+
+    // Main View Switcher: 'website' | 'dashboard'
+    function switchMainView(view, subTab) {
+      const web = document.getElementById('customerWebsiteView');
+      const dash = document.getElementById('ownerDashboardView');
+      if (view === 'dashboard') {
+        web.classList.add('hidden');
+        dash.classList.remove('hidden');
+        if (subTab) switchDashboardTab(subTab);
+        renderDashboard();
+      } else {
+        dash.classList.add('hidden');
+        web.classList.remove('hidden');
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // Select Plan from Pricing Cards
+    function selectPlanAndScroll(planValue) {
+      document.getElementById('leadPlan').value = planValue;
+      document.getElementById('book-trial').scrollIntoView({ behavior: 'smooth' });
+      document.getElementById('leadName').focus();
+    }
+
+    // Customer Trial Booking Form Submit
+    document.getElementById('trialBookingForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = document.getElementById('leadName').value.trim();
+      const phone = document.getElementById('leadPhone').value.trim();
+      const goal = document.getElementById('leadGoal').value;
+      const plan = document.getElementById('leadPlan').value;
+      if (!name || !phone) return;
+
+      const newLead = {
+        id: 'l-' + Date.now(),
+        name,
+        phone,
+        goal,
+        plan,
+        date: 'Just Now'
+      };
+
+      trialLeads.unshift(newLead);
+      saveData();
+
+      // Show confirmation + 1-click WhatsApp
+      const waMsg = `Namaste IronPulse Fitness Club! Main ${name} (${phone}) hoon. Maine website par "${plan}" (${goal}) ke liye Free 3-Day Trial book kiya hai. Please timing confirm kar dijiye.`;
+      document.getElementById('trialConfirmText').textContent = `Hi ${name}, your "${plan}" request is saved! Click below to confirm on WhatsApp.`;
+      document.getElementById('trialWhatsAppBtn').href = `https://wa.me/${GYM_WHATSAPP}?text=${encodeURIComponent(waMsg)}`;
+      document.getElementById('trialConfirmationBox').classList.remove('hidden');
+
+      e.target.reset();
+      showToast('Trial booked! Saved to Owner Dashboard.');
+    });
+
+    // Dashboard Tabs
+    function switchDashboardTab(tab) {
+      activeDashTab = tab;
+      const mTab = document.getElementById('dashTab-members');
+      const lTab = document.getElementById('dashTab-leads');
+      const mSec = document.getElementById('membersTableSection');
+      const lSec = document.getElementById('leadsTableSection');
+      const filterRow = document.getElementById('memberFilterRow');
+
+      if (tab === 'members') {
+        mTab.classList.add('bg-slate-900', 'text-white');
+        mTab.classList.remove('bg-slate-100', 'text-slate-600');
+        lTab.classList.remove('bg-slate-900', 'text-white');
+        lTab.classList.add('bg-slate-100', 'text-slate-600');
+        mSec.classList.remove('hidden');
+        lSec.classList.add('hidden');
+        filterRow.classList.remove('hidden');
+      } else {
+        lTab.classList.add('bg-slate-900', 'text-white');
+        lTab.classList.remove('bg-slate-100', 'text-slate-600');
+        mTab.classList.remove('bg-slate-900', 'text-white');
+        mTab.classList.add('bg-slate-100', 'text-slate-600');
+        lSec.classList.remove('hidden');
+        mSec.classList.add('hidden');
+        filterRow.classList.add('hidden');
+      }
+      renderDashboard();
+    }
+
+    // Member Status Filter
+    function setMemberFilter(status) {
+      memberStatusFilter = status;
+      document.querySelectorAll('.member-filter-btn').forEach(btn => {
+        if (btn.dataset.filter === status) {
+          btn.classList.add('bg-rose-600', 'text-white', 'font-bold');
+          btn.classList.remove('bg-slate-100', 'text-slate-600', 'font-semibold');
+        } else {
+          btn.classList.remove('bg-rose-600', 'text-white', 'font-bold');
+          btn.classList.add('bg-slate-100', 'text-slate-600', 'font-semibold');
+        }
+      });
+      renderDashboard();
+    }
+
+    document.getElementById('dashSearchInput').addEventListener('input', (e) => {
+      dashSearchQuery = e.target.value.toLowerCase().trim();
+      renderDashboard();
+    });
+
+    // Dashboard Actions
+    function markMemberPaid(id) {
+      const m = members.find(x => x.id === id);
+      if (!m) return;
+      m.status = 'Paid';
+      saveData();
+      renderDashboard();
+      showToast(`${m.name} marked as Paid!`);
+    }
+
+    function sendMemberWhatsApp(id) {
+      const m = members.find(x => x.id === id);
+      if (!m) return;
+      const phone = cleanPhoneForWA(m.phone);
+      const msg = m.status === 'Paid'
+        ? `Namaste ${m.name} ji! IronPulse Fitness Club ki taraf se aapki ${m.plan} membership (${formatINR(m.fee)}) confirm hai. Keep training strong! 💪`
+        : `Namaste ${m.name} ji! IronPulse Fitness Club se polite reminder: Aapki ${m.plan} gym fees (${formatINR(m.fee)}) ${m.status === 'Expiring Soon' ? 'jald expire hone wali hai' : 'pending hai'}. Please counter ya UPI par renew karwa lijiye. Dhanyavaad!`;
+      window.open(`https://wa.me/${phone}?text=${encodeURIComponent(msg)}`, '_blank', 'noopener,noreferrer');
+    }
+
+    function deleteMember(id) {
+      members = members.filter(x => x.id !== id);
+      saveData();
+      renderDashboard();
+      showToast('Member removed.');
+    }
+
+    function convertLeadToMember(id) {
+      const l = trialLeads.find(x => x.id === id);
+      if (!l) return;
+      let planName = 'Monthly';
+      let fee = 999;
+      if (l.plan.includes('Quarterly')) { planName = 'Quarterly'; fee = 2499; }
+      else if (l.plan.includes('Yearly')) { planName = 'Yearly'; fee = 7999; }
+
+      members.unshift({
+        id: 'm-' + Date.now(),
+        name: l.name,
+        phone: l.phone,
+        plan: planName,
+        fee,
+        status: 'Paid'
+      });
+      trialLeads = trialLeads.filter(x => x.id !== id);
+      saveData();
+      renderDashboard();
+      showToast(`${l.name} converted to Active Member!`);
+    }
+
+    function sendLeadWhatsApp(id) {
+      const l = trialLeads.find(x => x.id === id);
+      if (!l) return;
+      const phone = cleanPhoneForWA(l.phone);
+      const msg = `Namaste ${l.name} ji! IronPulse Fitness Club, Rohini se baat kar rahe hain. Aapne website par "${l.plan}" (${l.goal}) ke liye Free 3-Day Trial book kiya tha. Aap kal morning ya evening kis time aana pasand karenge?`;
+      window.open(`https://wa.me/${phone}?text=${encodeURIComponent(msg)}`, '_blank', 'noopener,noreferrer');
+    }
+
+    function deleteLead(id) {
+      trialLeads = trialLeads.filter(x => x.id !== id);
+      saveData();
+      renderDashboard();
+      showToast('Trial lead removed.');
+    }
+
+    // Add Member Modal
+    function openAddMemberModal() {
+      const modal = document.getElementById('addMemberModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      document.getElementById('mName').focus();
+    }
+    function closeAddMemberModal() {
+      const modal = document.getElementById('addMemberModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+    document.getElementById('addMemberForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = document.getElementById('mName').value.trim();
+      const phone = document.getElementById('mPhone').value.trim();
+      const [plan, feeStr] = document.getElementById('mPlan').value.split('|');
+      const status = document.getElementById('mStatus').value;
+      if (!name || !phone) return;
+
+      members.unshift({
+        id: 'm-' + Date.now(),
+        name,
+        phone,
+        plan,
+        fee: Number(feeStr),
+        status
+      });
+      saveData();
+      e.target.reset();
+      closeAddMemberModal();
+      renderDashboard();
+      showToast(`Added ${name} to IronPulse Members!`);
+    });
+
+    // Render Dashboard KPIs & Tables
+    function renderDashboard() {
+      // KPIs
+      const activeCount = members.length;
+      const paidTotal = members.filter(m => m.status === 'Paid').reduce((sum, m) => sum + Number(m.fee || 0), 0);
+      const pendingCount = members.filter(m => m.status !== 'Paid').length;
+      const leadsCount = trialLeads.length;
+
+      document.getElementById('kpiActiveMembers').textContent = activeCount;
+      document.getElementById('kpiTotalCollection').textContent = formatINR(paidTotal);
+      document.getElementById('kpiPendingRenewals').textContent = pendingCount;
+      document.getElementById('kpiTrialLeads').textContent = leadsCount;
+      document.getElementById('leadsTabBadge').textContent = leadsCount;
+
+      // Render Members Table
+      const filteredMembers = members.filter(m => {
+        const matchStatus = memberStatusFilter === 'All' || m.status === memberStatusFilter;
+        const matchSearch = !dashSearchQuery || m.name.toLowerCase().includes(dashSearchQuery) || m.phone.toLowerCase().includes(dashSearchQuery);
+        return matchStatus && matchSearch;
+      });
+
+      const mBody = document.getElementById('membersTableBody');
+      const mEmpty = document.getElementById('membersEmptyState');
+      if (filteredMembers.length === 0) {
+        mBody.innerHTML = '';
+        mEmpty.classList.remove('hidden');
+      } else {
+        mEmpty.classList.add('hidden');
+        mBody.innerHTML = filteredMembers.map(m => {
+          const badgeCls = m.status === 'Paid'
+            ? 'bg-emerald-50 text-emerald-700 border-emerald-200'
+            : m.status === 'Expiring Soon'
+              ? 'bg-amber-50 text-amber-700 border-amber-200'
+              : 'bg-rose-50 text-rose-700 border-rose-200';
+          return `
+            <tr class="hover:bg-slate-50 transition">
+              <td class="py-3.5 px-5">
+                <div class="font-bold text-slate-900">${escapeHTML(m.name)}</div>
+                <div class="text-xs text-slate-500 font-mono">${escapeHTML(m.phone)}</div>
+              </td>
+              <td class="py-3.5 px-4 font-medium text-slate-700">${escapeHTML(m.plan)}</td>
+              <td class="py-3.5 px-4 font-bold text-slate-900">${formatINR(m.fee)}</td>
+              <td class="py-3.5 px-4">
+                <span class="px-2.5 py-1 rounded-lg text-xs font-bold border ${badgeCls}">${escapeHTML(m.status)}</span>
+              </td>
+              <td class="py-3.5 px-5 text-right">
+                <div class="inline-flex items-center gap-2">
+                  ${m.status !== 'Paid' ? `
+                    <button onclick="markMemberPaid('${m.id}')" class="px-3 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold transition">
+                      Mark Paid
+                    </button>
+                  ` : ''}
+                  <button onclick="sendMemberWhatsApp('${m.id}')" class="px-3 py-1.5 rounded-lg bg-emerald-500 hover:bg-emerald-600 text-white text-xs font-semibold transition">
+                    WhatsApp
+                  </button>
+                  <button onclick="deleteMember('${m.id}')" title="Delete" class="p-1.5 rounded-lg text-slate-400 hover:text-rose-600 hover:bg-rose-50 transition">
+                    ✕
+                  </button>
+                </div>
+              </td>
+            </tr>
+          `;
+        }).join('');
+      }
+
+      // Render Trial Leads Table
+      const filteredLeads = trialLeads.filter(l => {
+        return !dashSearchQuery || l.name.toLowerCase().includes(dashSearchQuery) || l.phone.toLowerCase().includes(dashSearchQuery);
+      });
+
+      const lBody = document.getElementById('leadsTableBody');
+      const lEmpty = document.getElementById('leadsEmptyState');
+      if (filteredLeads.length === 0) {
+        lBody.innerHTML = '';
+        lEmpty.classList.remove('hidden');
+      } else {
+        lEmpty.classList.add('hidden');
+        lBody.innerHTML = filteredLeads.map(l => `
+          <tr class="hover:bg-slate-50 transition">
+            <td class="py-3.5 px-5">
+              <div class="font-bold text-slate-900">${escapeHTML(l.name)}</div>
+              <div class="text-xs text-slate-500 font-mono">${escapeHTML(l.phone)}</div>
+            </td>
+            <td class="py-3.5 px-4 text-slate-700">${escapeHTML(l.goal)}</td>
+            <td class="py-3.5 px-4 font-semibold text-rose-600">${escapeHTML(l.plan)}</td>
+            <td class="py-3.5 px-4 text-xs text-slate-500">${escapeHTML(l.date)}</td>
+            <td class="py-3.5 px-5 text-right">
+              <div class="inline-flex items-center gap-2">
+                <button onclick="convertLeadToMember('${l.id}')" class="px-3 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold transition">
+                  Convert to Member
+                </button>
+                <button onclick="sendLeadWhatsApp('${l.id}')" class="px-3 py-1.5 rounded-lg bg-emerald-500 hover:bg-emerald-600 text-white text-xs font-semibold transition">
+                  WhatsApp
+                </button>
+                <button onclick="deleteLead('${l.id}')" title="Delete" class="p-1.5 rounded-lg text-slate-400 hover:text-rose-600 hover:bg-rose-50 transition">
+                  ✕
+                </button>
+              </div>
+            </td>
+          </tr>
+        `).join('');
+      }
+    }
+
+    // Initialize
+    initData();
+    renderDashboard();
+  </script>
+</body>
+</html>
